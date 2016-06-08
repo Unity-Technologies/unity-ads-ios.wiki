@@ -20,37 +20,45 @@ mediation ordinal should be 3.
 
 Android init example:
 
+```
     MediationMetaData mediationMetaData = new MediationMetaData(context);
     mediationMetaData.setName("Example mediation network");
     mediationMetaData.setVersion("1.2.3");
     mediationMetaData.commit();
-    
+
     UnityAds.initialize(...);
+```
 
 Android show example:
 
+```
     if(UnityAds.isReady()) {
         MediationMetaData mediationMetaData = new MediationMetaData(context);
         mediationMetaData.setOrdinal(getSessionAdCount());
         mediationMetaData.commit();
-        
+
         UnityAds.show(activity);
     }
+```
 
 iOS init example:
 
+```
     id mediationMetaData = [[UADSMediationMetaData alloc] init];
     [mediationMetaData setName:@"Example mediation network"];
     [mediationMetaData setVersion:@"1.2.3"];
     [mediationMetaData commit];
-    
+
     [UnityAds initialize:...];
+```
 
 iOS show example:
 
+```
     if([UnityAds isReady]) {
         id mediationMetaData = [[UADSMediationMetaData alloc] init];
         [mediationMetaData setOrdinal:1];
         [mediationMetaData commit];
         [UnityAds show:self];
     }
+```

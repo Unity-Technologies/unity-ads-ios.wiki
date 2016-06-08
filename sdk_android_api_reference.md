@@ -18,7 +18,7 @@ supports Unity Ads. If false, device can't initialize or show Unity Ads.
 
 #### String getVersion()
 
-Get name of current Unity Ads SDK version.
+Get name of the current Unity Ads SDK version.
 
 #### void initialize(final Activity activity, final String gameId, IUnityAdsListener listener)
 

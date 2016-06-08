@@ -58,7 +58,7 @@ Get current state of default placement. If kUnityAdsPlacementStateReady,
 default placement is ready to show ads. Other states give detailed reasons why
 placement is not ready. See [Unity Ads PlacementStates](sdk_ios_api_placementstates)
 
-#### (UnityAdsPlacementState)getPlacementStateWithPlacementId:(NSString *)placementId
+#### (UnityAdsPlacementState)getPlacementState:(NSString *)placementId
 
 Get current state of a placement. Placement ID is defined in Unity Ads admin
 tools. If kUnityAdsPlacementStateReady, placement is ready to show ads. Other
