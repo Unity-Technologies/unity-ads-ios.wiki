@@ -1,18 +1,21 @@
 Unity Ads SDK 2.0 - Errors
 ==========================
 
-UnityAdsError is an Enum that describes the overall error
-that happened and was reported to the IUnityAdsListener.
+The enumerator `UnityAds.UnityAdsError` is used to describe errors that may occur with Unity Ads. Errors are reported by implementations of `IUnityAdsListener`.
 
-| Value                                           | Explanation |
-| ----------------------------------------------- | ------------------------------ |
-| `UnityAds.UnityAdsError.NOT_INITIALIZED`        | Trying to call UnityAds when it's not initialized. |
-| `UnityAds.UnityAdsError.INITIALIZE_FAILED`      | Initialization of UnityAds failed. UnityAds will not function. |
-| `UnityAds.UnityAdsError.INVALID_ARGUMENT`       | When giving an invalid argument to UnityAds API method. |
-| `UnityAds.UnityAdsError.VIDEO_PLAYER_ERROR`     | When VideoPlayer encounters an error. |
-| `UnityAds.UnityAdsError.INIT_SANITY_CHECK_FAIL` | Checking the device environment for sanity failed. UnityAds will not function. |
-| `UnityAds.UnityAdsError.AD_BLOCKER_DETECTED`    | An AdBlocker was detected. UnityAds will not function. |
-| `UnityAds.UnityAdsError.FILE_IO_ERROR`          | Writing file to the device failed |
-| `UnityAds.UnityAdsError.DEVICE_ID_ERROR`        | Couldn't get DeviceID. UnityAds will not function. |
-| `UnityAds.UnityAdsError.SHOW_ERROR`             | Error while trying to show ads. |
-| `UnityAds.UnityAdsError.INTERNAL_ERROR`         | Internal error |
+## UnityAds.UnityAdsError
+
+public enum **UnityAdsError**
+
+| Value | Description |
+| ----- | ----------- |
+| `NOT_INITIALIZED` | An attempt to show an ad was made before Unity Ads was initialized. |
+| `INITIALIZE_FAILED` | Some condition prevented Unity Ads from being initialized. |
+| `INVALID_ARGUMENT` | An invalid value was passed to the Unity Ads API. |
+| `VIDEO_PLAYER_ERROR` | An error was encountered during video playback. |
+| `INIT_SANITY_CHECK_FAIL` | The device environment sanity check failed. _Unity Ads will not function._ |
+| `AD_BLOCKER_DETECTED` | An ad blocker was detected running on device. _Unity Ads will not function._ |
+| `FILE_IO_ERROR` | An error occurred while attempting to write a file to device storage. |
+| `DEVICE_ID_ERROR` | The device ID was not found or was invalid. _Unity Ads will not function._ |
+| `SHOW_ERROR` | An attempt to show an ad failed before the video started. |
+| `INTERNAL_ERROR` | Some other internal error occurred. |

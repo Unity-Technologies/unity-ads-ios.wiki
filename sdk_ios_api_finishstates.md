@@ -1,10 +1,12 @@
 Unity Ads SDK 2.0 - Finish States
 =================================
 
-`UnityAdsFinishState` is an `enum` that will give additional information on how the AdUnit finished.
+The enumerator `UnityAdsFinishState` describes the result of the ad shown. The value of the finish state is passed to the [`unityAdsDidFinish`][1] callback method when the ad is closed.
 
-| Value                           | Explanation |
-| ------------------------------- | --- |
-| `kUnityAdsFinishStateError`     | When AdUnit is closed with an error (for example VideoPlayer failed to play the video) |
-| `kUnityAdsFinishStateCompleted` | When AdUnit is closed normally and ad was fully watched |
-| `kUnityAdsFinishStateSkipped`   | When AdUnit is closed normally, but the user skipped the video during its playback |
+| Value | Description |
+| ----- | ----------- |
+| `kUnityAdsFinishStateError` | An error occurred that prevented the ad from being shown. |
+| `kUnityAdsFinishStateCompleted` | The ad was shown from beginning to end without error and without having been skipped. |
+| `kUnityAdsFinishStateSkipped` | The ad was skipped before reaching the end. |
+
+[1]:sdk_ios_api_reference/#unityadsdidfinish

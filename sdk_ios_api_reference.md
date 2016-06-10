@@ -3,100 +3,223 @@ Unity Ads SDK 2.0 - iOS API Reference
 
 This is the public iOS API for Unity Ads SDK 2.0.
 
-There are two main classes that the developer needs to complete their
-integration.
+## Contents
 
-### UnityAds
+- [UnityAds Class](#unityads-class)
+  - Enumerations
+  - Static Methods
+    - [getDebugMode](#getdebugmode)
+	- [getListener](#getlistener)
+	- [getPlacementState](#getplacementstate)
+	- [getPlacementStateWithPlacementId](#getplacementstatewithplacementid)
+	- [getVersion](#getversion)
+	- [initialize](#initialize)
+	- [isInitialized](#isinitialized)
+	- [isReady](#isready)
+	- [isSupported](#issupported)
+	- [setDebugMode](#setdebugmode)
+	- [setListener](#setlistener)
+	- [show](#show)
+- [UnityAdsDelegate Protocol](#unityadsdelegate-protocol)
+  - Callback Methods
+    - [unityAdsDidError](#unityadsdiderror)
+	- [unityAdsDidFinish](#unityadsdidfinish)
+	- [unityAdsDidStart](#unityadsdidstart)
+	- [unityAdsReady](#unityadsready)
 
-This is the API the developer will use to command Unity Ads. All the API
-methods in UnityAds class are public and static.
 
-#### (BOOL)isSupported
+---
+## UnityAds Class
 
-Checks if current device supports running Unity Ads. If true, device
-supports Unity Ads. If false, device can't initialize or show Unity Ads.
+### Enumerations
 
-#### (NSString *)getVersion
+The following enumerations are available as part of the `UnityAds` class.
 
-Get name of current Unity Ads SDK version.
+- [UnityAdsError](sdk_ios_api_errors)
+- [UnityAdsFinishState](sdk_ios_api_finishstates)
+- [UnityAdsPlacementState](sdk_ios_api_placementstates)
 
-#### (void)initialize:(NSString *)gameId delegate:(id<UnityAdsDelegate>)delegate
+[⇧ Back to top](#contents)
 
-Initializes Unity Ads. Unity Ads should be initialized when app starts. Game
-ID is unique identifier for a game, given by Unity Ads admin tools or Unity
-editor. Delegate is UnityAdsDelegate for getting callbacks from Unity Ads.
+### Static Methods
 
-#### (void)initialize:(NSString *)gameId delegate:(id<UnityAdsDelegate>)delegate testMode:(BOOL)testMode
+#### getDebugMode
 
-Initializes Unity Ads with testmode on or off. If testmode is true, only
-test ads are shown.
+(BOOL)**getDebugMode**;
 
-#### (BOOL)isReady
+Returns `true` if Debug Mode is enabled.
 
-Check if default placement is ready to show ads. If true, default
-placement is ready to show ads.
+[⇧ Back to top](#contents)
 
-#### (BOOL)isReady:(NSString *)placementId
+#### getDelegate
 
-Check if a placement is ready to show ads. Placement ID is defined in
-Unity Ads admin tools. If true, placement is ready to show ads.
+(id\<UnityAdsDelegate\>)**getDelegate**;
 
-#### (void)show:(UIViewController *)viewController
+Returns the current assigned Unity Ads delegate.
 
-Show one advertisement using default placement. ViewController is the view
-controller where Unity Ads will be presented from.
+See [UnityAdsDelegate](#unityadsdelegate-protocol).
 
-#### (void)show:(UIViewController *)viewController placementId:(NSString *)placementId
+[⇧ Back to top](#contents)
 
-Show one advertisement with custom placement.  ViewController is the view
-controller where Unity Ads will be presented from. Placement ID is defined in
-Unity Ads admin tools.
+#### getPlacementState
 
-#### (UnityAdsPlacementState)getPlacementState
+(UnityAdsPlacementState)**getPlacementState**;  
+(UnityAdsPlacementState)**getPlacementState**:(NSString \*)**placementId**;
 
-Get current state of default placement. If kUnityAdsPlacementStateReady,
-default placement is ready to show ads. Other states give detailed reasons why
-placement is not ready. See [Unity Ads PlacementStates](sdk_ios_api_placementstates)
+Returns the state of the specified ad placement ID. If a placement is not specified, the _default_ ad placement will be used instead.
 
-#### (UnityAdsPlacementState)getPlacementState:(NSString *)placementId
+| Parameter | Description |
+| --------- | ----------- |
+| `placementId` | The ad placement identifier. This can be found listed under the iOS platform of your project in the [Unity Ads dashboard][1]. |
 
-Get current state of a placement. Placement ID is defined in Unity Ads admin
-tools. If kUnityAdsPlacementStateReady, placement is ready to show ads. Other
-states give detailed reasons why placement is not ready. See [Unity Ads PlacementStates](sdk_ios_api_placementstates)
+See [UnityAdsPlacementState](#unityadsplacementstate).
 
-#### (BOOL)isInitialized
+[⇧ Back to top](#contents)
 
-Checks if Unity Ads has been initialized. This might be useful for
-debugging initialization problems. If true, Unity Ads has been
-successfully initialized.
+#### getVersion
 
-#### (void)setDebugMode:(BOOL)enableDebugMode
+(NSString \*)**getVersion**;
 
-Toggles debug mode on or off. If set true, debug mode is on and there
-will be lots of debug output from Unity Ads. If false, there will be
-only some short log messages from Unity Ads.
+Returns the Unity Ads SDK version as a string.
 
-#### (BOOL)getDebugMode
+[⇧ Back to top](#contents)
 
-Get current debug mode status. If true, debug mode is on. If false,
-debug mode is off.
+#### initialize
 
-#### (void)setDelegate:(id<UnityAdsDelegate>)delegate
+(void)**initialize**:(NSString \*)**gameId** delegate:(nullable id\<UnityAdsDelegate\>)**delegate**;  
+(void)**initialize**:(NSString \*)**gameId** delegate:(nullable id\<UnityAdsDelegate\>)**delegate** testMode:(BOOL)**testMode**;
 
-Change delegate for Unity Ads callbacks.
+Initializes the Unity Ads SDK using the specified game ID.
 
-#### (id<UnityAdsDelegate>)getDelegate
+| Parameter | Description |
+| --------- | ----------- |
+| `gameId` | The platform specific game identifier. This can be found listed under your project in the [Unity Ads dashboard][1]. |
+| `delegate` | The delegate class that implements [`UnityAdsDelegate`](#unityadsdelegate-protocol). |
+| `testMode` | Enables Test Mode when set to `true`. Test Mode defaults to being disabled when a value is not specified. While Test Mode is enabled, only test ads will be shown. Test ads do not generate any stats or revenue.|
 
-Get current delegate for Unity Ads callbacks.
+[⇧ Back to top](#contents)
 
-### UnityAdsDelegate
+#### isInitialized
 
-This is the protocol that developer needs to implement and through
-which Unity Ads SDK will report about its state to the developer.
+(BOOL)**isInitialized**;
 
-Method | Explanation
---- | ---
-(void)unityAdsReady:(NSString *)placementId | Callback that tells placement is ready to show ads. After this callback you can call UnityAds.show method for this placement.
-(void)unityAdsDidStart:(NSString *)placementId | Callback for a successful start of advertisement after Unity Ads show method. If there are errors in advertisement start, Unity Ads might never call this method. Instead Unity Ads will directly call unityAdsDidFinish with error status.
-(void)unityAdsDidFinish:(NSString *)placementId withFinishState:(UnityAdsFinishState)state | Callback after advertisement has closed. Each call to Unity Ads show method is guaranteed to give this callback even in all failure scenarios. See [Unity Ads FinishStates](sdk_ios_api_finishstates)
-(void)unityAdsDidError:(UnityAdsError)error withMessage:(NSString *)message | Callback for different errors in Unity Ads. All errors will be logged but this method can be used as additional debugging aid. This callback can also be used for collecting statistics from different error scenarios. See [Unity Ads Errors](sdk_ios_api_errors)
+Returns `true` if the Unity Ads SDK is initialized.
+
+[⇧ Back to top](#contents)
+
+#### isReady
+
+(BOOL)**isReady**;  
+(BOOL)**isReady**:(NSString \*)**placementId**;
+
+Returns `true` if the specified ad placement is ready to show an ad campaign. If a placement is not specified, the _default_ ad placement will be used instead.
+
+| Parameter | Description |
+| --------- | ----------- |
+| `placementId` | The ad placement identifier. This can be found listed under the iOS platform of your project in the [Unity Ads dashboard][1]. |
+
+[⇧ Back to top](#contents)
+
+#### isSupported
+
+(BOOL)**isSupported**;
+
+Returns `true` if Unity Ads is supported by the current device. Call this method before attempting to initialize Unity Ads.
+
+[⇧ Back to top](#contents)
+
+#### setDebugMode
+
+(void)**setDebugMode**:(BOOL)**enableDebugMode**;
+
+| Parameter | Description |
+| --------- | ----------- |
+| `enableDebugMode` | Logs are verbose when set to `true`, and minimal when `false`. |
+
+[⇧ Back to top](#contents)
+
+#### setDelegate
+
+(void)**setDelegate**:(id\<UnityAdsDelegate\>)**delegate**;
+
+| Parameter | Description |
+| --------- | ----------- |
+| `delegate` | The listener class that implements [IUnityAdsListener](#unityadsdelegate-protocol). |
+
+[⇧ Back to top](#contents)
+
+#### show
+
+(void)**show**:(UIViewController \*)**viewController**;  
+(void)**show**:(UIViewController \*)**viewController** placementId:(NSString \*)**placementId**;`
+
+Shows an ad campaign using the specified ad placement. If no placement is specified, the _default_ placement is used instead.
+
+After the ad is shown, the method [unityAdsDidFinish](#unityAdsDidFinish) will be called when the ad placement is closed. This callback method can be used to reward players for opting-in to watch video ads.
+
+| Parameter | Description |
+| --------- | ----------- |
+| `viewController` | The current view controller used to call this method. |
+| `placementId` | The ad placement identifier. This can be found listed under the Android platform of your project in the [Unity Ads dashboard][1]. |
+
+[⇧ Back to top](#contents)
+
+---
+## UnityAdsDelegate Protocol
+
+### Callback Methods
+
+#### unityAdsDidError
+
+(void)**unityAdsDidError**:(UnityAdsError)**error** withMessage:(NSString \*)**message**;
+
+In addition to error logs, this method is called when an error occurs with Unity Ads. This method can be used to assist in debugging efforts, as well as for collect statistics on various failure scenarios.
+
+| Parameter | Description |
+| --------- | ----------- |
+| `error` | The Unity Ads error that occurred. See [`UnityAdsError`](#unityadserror). |
+| `message` | A description of the error that occurred. |
+
+[⇧ Back to top](#contents)
+
+#### unityAdsDidFinish
+
+(void)**unityAdsDidFinish**:(NSString \*)**placementId** withFinishState:(UnityAdsFinishState)**state**;
+
+This method is called after the ad placement is closed. For each call to `show`, there will be a call to `unityAdsDidFinish`, including all failure scenarios.
+
+| Parameter | Description |
+| --------- | ----------- |
+| `placementId` | The ad placement identifier. This can be found listed under the Android platform of your project in the [Unity Ads dashboard][1]. |
+| `state` | The state in which the ad was finished. See [`UnityAdsFinishState`](#unityadsfinishstate). |
+
+[⇧ Back to top](#contents)
+
+#### unityAdsDidStart
+
+(void)**unityAdsDidStart**:(NSString \*)**placementId**;
+
+This method is called at the start of video playback for the ad campaign being shown.
+
+| Parameter | Description |
+| --------- | ----------- |
+| `placementId` | The ad placement identifier. This can be found listed under the iOS platform of your project in the [Unity Ads dashboard][1]. |
+
+_**Note:** If a video fails to start after the call to `show`, this method may not be called. In this case, Unity Ads will skip ahead to call `unityAdsDidFinish` with a result of `kUnityAdsFinishStateError`._
+
+[⇧ Back to top](#contents)
+
+#### unityAdsReady
+
+(void)**unityAdsReady**:(NSString \*)**placementId**;
+
+This method is called when the specified ad placement becomes ready to show an ad campaign.
+
+| Parameter | Description |
+| --------- | ----------- |
+| `placementId` | The ad placement identifier. This can be found listed under the iOS platform of your project in the [Unity Ads dashboard][1]. |
+
+[⇧ Back to top](#contents)
+
+
+[1]:https://dashboard.unityads.unity3d.com

@@ -1,12 +1,19 @@
 Unity Ads SDK 2.0 - Placement States
 ====================================
 
-`UnityAds.PlacementState` is an `enum` that describes the current state of a `Placement`.
+The enumerator `UnityAds.PlacementState` describes the readiness of the specified ad placement to show an ad. If an ad placement is not specified, the default ad placement is referenced instead.
 
-| Value                                   | Explanation     |
-| --------------------------------------- | --------------- |
-| `UnityAds.PlacementState.READY`         | Placement is ready to show ads. You can call show method and ad unit will open. |
-| `UnityAds.PlacementState.NOT_AVAILABLE` |  Current placement state is not available. SDK is not initialized or this placement has not been configured in Unity Ads admin tools. |
-| `UnityAds.PlacementState.DISABLED`      | Placement is disabled. Placement can be enabled via Unity Ads admin tools. |
-| `UnityAds.PlacementState.WAITING`       | Placement is not yet ready but it will be ready in the future. Most likely reason is caching. |
-| `UnityAds.PlacementState.NO_FILL`       | Placement is properly configured but there are currently no ads available for the placement. |
+## UnityAds.PlacementState
+
+public enum **PlacementState**
+
+| Value | Description |
+| ----- | ----------- |
+| `READY` | A campaign is available and ready to be shown. |
+| `NOT_AVAILABLE` | Either the SDK is not yet initialized, or the specified placement ID is invalid. For a placement ID to be valid, it must be listed among the placements for the Android platform of your project in the [Unity Ads dashboard][1]. _**Note:** Each platform has its own list of placements. When using the same custom placement ID for both Android and iOS, the placement must be added to both platforms._ |
+| `DISABLED` | The specified placement is currently disabled for the Android platform of your project. Placement settings can be updated from the [Unity Ads dashboard][1]. |
+| `WAITING` | The specified placement is in the process of becoming ready. |
+| `NO_FILL` | There are no campaigns currently available. |
+
+
+[1]:https://dashboard.unityads.unity3d.com
