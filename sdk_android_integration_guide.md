@@ -24,6 +24,14 @@ Unity Ads SDK 2.0 takes activity argument in each show method invocation (`this`
 
 See [Unity Ads Android API reference](sdk_android_api_reference) for more information on the API, e.g. showing ads for different placements and refer to [the example application][4] for an example on how to implement the Unity Ads SDK into your project.
 
+## Integrating without Android Studio
+
+If you can't use the AAR packages with your build system, we also provide the same resources in a ZIP file, **unity-ads.zip** in GitHub releases. You need to do three things to use Unity Ads successfully.
+
+* Include **classes.jar** in your build.
+* Manually merge manifest from **AndroidManifest.xml**. Make sure you include both `AdUnitActivity` and `AdUnitSoftwareActivity` activities. You also need to add `INTERNET` and `ACCESS_NETWORK_STATE` permissions.
+* If you are using ProGuard, add all lines from **proguard.txt** to your ProGuard configuration.
+
 ## Advanced Use Cases
 
 Some advanced use cases can be handled using the Unity Ads 2.0 MetaData framework. Please refer to the following guides for more information:
