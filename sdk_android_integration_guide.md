@@ -1,7 +1,7 @@
 Unity Ads SDK 2.0 - Android Integration Guide
 =============================================
 
-A native Android integration example is available [here][3].
+A native Android integration example is available [here][3]. You can also check out [integration tutorial video][5] for Android.
 
 If you are upgrading your integration from Unity Ads 1.5.x, please refer to the [Android transition guide](sdk_android_transition_guide) instead.
 
@@ -43,3 +43,4 @@ Some advanced use cases can be handled using the Unity Ads 2.0 MetaData framewor
 [2]:https://github.com/Unity-Technologies/unity-ads-android/releases/latest
 [3]:https://github.com/Unity-Technologies/unity-ads-android/tree/master/app
 [4]:https://github.com/Unity-Technologies/unity-ads-android/blob/master/app/src/main/java/com/unity3d/ads/example/UnityAdsExample.java
+[5]:https://www.youtube.com/watch?v=MNdJ0KWlYPw

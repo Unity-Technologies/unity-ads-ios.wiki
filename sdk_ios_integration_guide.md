@@ -1,7 +1,7 @@
 Unity Ads SDK 2.0 - iOS Integration Guide
 =========================================
 
-A native iOS integration example is available [here][3].
+A native iOS integration example is available [here][3]. You can also check out integration tutorial videos for [Objective-C][5] and [Swift][6].
 
 If you are upgrading your integration from Unity Ads 1.5.x, please refer to the [iOS transition guide](sdk_ios_transition_guide) instead.
 
@@ -38,3 +38,5 @@ Some advanced use cases can be handled using the Unity Ads 2.0 MetaData framewor
 [2]:https://github.com/Unity-Technologies/unity-ads-ios/releases/latest
 [3]:https://github.com/Unity-Technologies/unity-ads-ios/tree/master/UnityAdsExample
 [4]:https://github.com/Unity-Technologies/unity-ads-ios/blob/master/UnityAdsExample/ViewController.swift
+[5]:https://www.youtube.com/watch?v=T6VIC5E_Wt0
+[6]:https://www.youtube.com/watch?v=Dhxivc9wWZ8
