@@ -15,7 +15,8 @@ The following are steps for integrating the Unity Ads SDK in Android Studio.
   * `import com.unity3d.ads.IUnityAdsListener;`
   * `import com.unity3d.ads.UnityAds;`
 *  Add `implements IUnityAdsListener` to your class, and have Android Studio generate the required callback methods
-*  Within the activity that implements `IUnityAdsListener`, initialize Unity Ads by calling `UnityAds.initialize(this, gameId, this)` where `gameId` is a String value set to the game ID of the Android platform, found under your project in the [Unity Ads dashboard][1].  
+*  If you need to know when your placement state changes or when the download button is clicked in the end-screen, you can instead of `com.unity3d.ads.IUnityAdsListener` import `com.unity3d.ads.mediation.IUnityAdsExtendedListener` and implement the required methods.
+*  Within the activity that implements `IUnityAdsListener` or `IUnityAdsExtendedListener`, initialize Unity Ads by calling `UnityAds.initialize(this, gameId, this)` where `gameId` is a String value set to the game ID of the Android platform, found under your project in the [Unity Ads dashboard][1].
    _**Note:** Unity Ads is only initialized once. SDK 2.0 has a more robust network retry logic. So you can safely initialize even without network connectivity. The SDK will request ads when the network becomes available._
 *  The following code will then show an ad for your _default_ placement:  
    `if (UnityAds.isReady()) { UnityAds.show(this); }`

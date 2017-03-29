@@ -13,11 +13,15 @@ In the example below, we'll be using Swift and simply implement all the required
 * Add `import UnityAds` to your view controller file.
 * Implement `UnityAdsDelegate` in view controller:  
   `class ViewController: UIViewController, UnityAdsDelegate`
+* If you need to know when your placement state changes or when the download button is clicked in the end-screen, instead of implementing UnityAdsDelegate import UnityAdsExtended.h and implement UnityAdsExtendedDelegate in view controller.
 * Add the following methods to implement the required delegates on the view controller class:
   * `func unityAdsReady(placementId: String) {}`
   * `func unityAdsDidStart(placementId: String) {}`
   * `func unityAdsDidError(error: UnityAdsError, withMessage message: String) {}`
   * `func unityAdsDidFinish(placementId: String, withFinishState state: UnityAdsFinishState) {}`
+* If you are using the UnityAdsExtendedDelegate also implement the following methods:
+  * `func unityAdsReady(placementId: String, oldState: UnityAdsPlacementState, newState: UnityAdsPlacementState) {}`
+  * `func unityAdsDidClick(placementId: String) {}`
 * Initialize Unity Ads, by calling `UnityAds.initialize(gameId, delegate: self)` where `gameId` is a String value set to the game ID of the iOS platform, found under your project in the [Unity Ads dashboard][1].  
   _**Note:** Unity Ads is only initialized once. SDK 2.0 has a more robust network retry logic. So you can safely initialize even without network connectivity. The SDK will request ads when the network becomes available._
 * The following code will then show an ad for your _default_ placement:
