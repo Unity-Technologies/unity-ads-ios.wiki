@@ -3,7 +3,7 @@ Unity Ads SDK 2.1 - In-App Purchase Analytics
 
 This is a guide for using in-app purchase analytics with Unity Ads SDK 2.1.
 
-Using this will enable better value when promoting your in-app purchases with Unity Ads.
+Using this will enable better value when monetizing with Unity Ads.
 
 Android example:
 
