@@ -18,6 +18,15 @@ Example: Mediation adapter has shown two ads from other networks. Now it's
 showing one from Unity Ads. It's the third ad in the game session so the
 mediation ordinal should be 3.
 
+When you would like to show an ad from Unity Ads but Unity Ads is not ready, you should set
+
+* Missed impression ordinal, similar to mediation ordinal
+
+Example: Mediation adapter has shown two ads from Unity Ads and one ad from
+another network. It would like to show an ad from Unity Ads but Unity Ads is
+not ready. This would be the fourth ad in the game session so the missed
+impression ordinal should be 4.
+
 Android init example:
 
 ```
@@ -38,6 +47,10 @@ Android show example:
         mediationMetaData.commit();
 
         UnityAds.show(activity);
+    } else {
+        MediationMetaData mediationMetaData = new MediationMetaData(context);
+        mediationMetaData.setMissedImpressionOrdinal(getSessionAdCount());
+        mediationMetaData.commit();
     }
 ```
 
@@ -60,5 +73,9 @@ iOS show example:
         [mediationMetaData setOrdinal:1];
         [mediationMetaData commit];
         [UnityAds show:self];
+    } else {
+        id mediationMetaData = [[UADSMediationMetaData alloc] init];
+        [mediationMetaData setMissedImpressionOrdinal:1];
+        [mediationMetaData commit];
     }
 ```
